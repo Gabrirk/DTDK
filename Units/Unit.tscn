@@ -1,0 +1,54 @@
+[gd_scene load_steps=10 format=3 uid="uid://w64c7gle3l7p"]
+
+[ext_resource type="Script" uid="uid://b3w2cpoidtgwm" path="res://Units/Unit.gd" id="1_5rqvx"]
+[ext_resource type="Texture2D" uid="uid://2o2n3ynoymig" path="res://assets/Tiny RPG Character Asset Pack v1.03 -Full 20 Characters/Characters(100x100)/Swordsman/Swordsman/Shadow sprites/Swordsman-Shadow.png" id="1_7wytu"]
+[ext_resource type="SpriteFrames" uid="uid://bcalgvqxct6wg" path="res://assets/Tiny RPG Character Asset Pack v1.03 -Full 20 Characters/animation_2d/knight.tres" id="3_b5nw7"]
+[ext_resource type="PackedScene" uid="uid://bk10rhi1x1ocg" path="res://Units/state_machine/IdleState.tscn" id="4_amrl3"]
+[ext_resource type="Script" uid="uid://bh482ekugdjyo" path="res://Units/state_machine/StateMachine.gd" id="4_b5nw7"]
+[ext_resource type="PackedScene" uid="uid://co7kn00rweit1" path="res://Units/state_machine/MoveState.tscn" id="5_b5nw7"]
+[ext_resource type="PackedScene" uid="uid://dl67mdisqiiad" path="res://Units/state_machine/AttackState.tscn" id="7_lvaes"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d1yal"]
+radius = 3.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lvaes"]
+radius = 17.24094
+
+[node name="Unit" type="CharacterBody2D" groups=["units"]]
+scale = Vector2(2, 2)
+script = ExtResource("1_5rqvx")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+texture = ExtResource("1_7wytu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("3_b5nw7")
+animation = &"walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(0, 7)
+shape = SubResource("CircleShape2D_d1yal")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+
+[node name="Area2D" type="Area2D" parent="."]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+position = Vector2(0, 7)
+shape = SubResource("CircleShape2D_lvaes")
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("4_b5nw7")
+
+[node name="IdleState" parent="StateMachine" instance=ExtResource("4_amrl3")]
+
+[node name="MoveState" parent="StateMachine" instance=ExtResource("5_b5nw7")]
+
+[node name="AttackState" parent="StateMachine" instance=ExtResource("7_lvaes")]
+
+[node name="HurtState" type="Node" parent="StateMachine"]
+
+[node name="BlockState" type="Node" parent="StateMachine"]

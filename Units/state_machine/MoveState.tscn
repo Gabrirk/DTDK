@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://co7kn00rweit1"]
+
+[ext_resource type="Script" uid="uid://d3krfpqsau0mc" path="res://Units/state_machine/MoveState.gd" id="1_umfxf"]
+
+[node name="MoveState" type="Node"]
+script = ExtResource("1_umfxf")

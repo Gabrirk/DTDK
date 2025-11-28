@@ -1,0 +1,33 @@
+[gd_scene load_steps=3 format=3 uid="uid://7uxtqoq8sjn0"]
+
+[ext_resource type="PackedScene" uid="uid://w64c7gle3l7p" path="res://Units/Unit.tscn" id="1_folwd"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_folwd"]
+vertices = PackedVector2Array(1147, 639.03906, 10.953125, 643.9531, 8.0390625, 7.9921875, 1147, 7)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-2, -2, 1157, -3, 1157, 649, 1, 654)])
+
+[node name="World" type="Node2D"]
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+visible = false
+navigation_polygon = SubResource("NavigationPolygon_folwd")
+
+[node name="Unit" parent="." instance=ExtResource("1_folwd")]
+position = Vector2(139, 393)
+attack_number = 2
+
+[node name="Unit2" parent="." instance=ExtResource("1_folwd")]
+position = Vector2(742, 396)
+
+[node name="Unit3" parent="." instance=ExtResource("1_folwd")]
+position = Vector2(427, 201)
+
+[node name="Unit4" parent="." instance=ExtResource("1_folwd")]
+position = Vector2(341, 499)
+
+[node name="Unit5" parent="." instance=ExtResource("1_folwd")]
+position = Vector2(734, 199)
+
+[node name="Unit6" parent="." instance=ExtResource("1_folwd")]
+position = Vector2(454, 388)

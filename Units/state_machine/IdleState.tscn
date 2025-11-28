@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bk10rhi1x1ocg"]
+
+[ext_resource type="Script" uid="uid://ba0vkk5gr06c2" path="res://Units/state_machine/IdleState.gd" id="1_7pj6r"]
+
+[node name="IdleState" type="Node"]
+script = ExtResource("1_7pj6r")
